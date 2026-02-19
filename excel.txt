@@ -1,0 +1,112 @@
+Sub StartImportPDFs()
+    Dim folderPath As String
+    Dim fso As Object, fld As Object, file As Object
+    Dim ws As Worksheet
+    Dim r As Long
+    folderPath = "C:\Users\victo\OneDrive\Documents\Codes\Excel" ' <-- Cambia aquí la carpeta (termina con )
+    Set ws = ThisWorkbook.Sheets(1) ' hoja destino
+    r = 1
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Not fso.FolderExists(folderPath) Then
+        MsgBox "La carpeta no existe: " & folderPath, vbExclamation: Exit Sub
+    End If
+    Set fld = fso.GetFolder(folderPath)
+    Application.ScreenUpdating = False
+    For Each file In fld.Files
+        If LCase(fso.GetExtensionName(file.Name)) = "pdf" Then
+            ' Abrir PDF con aplicación por defecto
+            ThisWorkbook.FollowHyperlink file.Path
+            ' Esperar a que la aplicación abra (ajusta segundos si es necesario)
+            WaitSeconds 2
+            ' Seleccionar todo y copiar
+            Application.SendKeys "^a", True
+            WaitSeconds 0.5
+            Application.SendKeys "^c", True
+            WaitSeconds 1
+            
+            ' Volver a Excel
+            AppActivate Application.Caption
+            WaitSeconds 1
+            
+            ws.Activate
+            ws.Cells(r, 1).Select
+            WaitSeconds 0.5
+            
+            ws.Paste
+            
+            r = r + 1
+
+            ' Cerrar ventana del PDF (envía Alt+F4)
+            WaitSeconds 0.2
+            Application.SendKeys "%{F4}", True
+            WaitSeconds 0.5
+        End If
+    Next file
+    Application.ScreenUpdating = True
+    MsgBox "Proceso finalizado.", vbInformation
+End Sub
+
+Sub WaitSeconds(sec As Double)
+    Dim t As Double
+    t = Timer
+    Do While Timer < t + sec
+        DoEvents
+    Loop
+End Sub
+
+Sub StartImportPDFs()
+    Dim folderPath As String
+    Dim fso As Object, fld As Object, file As Object
+    Dim ws As Worksheet
+    Dim r As Long
+    folderPath = "C:\Users\victo\OneDrive\Documents\Codes\Excel" ' <-- Cambia aquí la carpeta (termina con )
+    Set ws = ThisWorkbook.Sheets(1) ' hoja destino
+    r = 1
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    If Not fso.FolderExists(folderPath) Then
+        MsgBox "La carpeta no existe: " & folderPath, vbExclamation: Exit Sub
+    End If
+    Set fld = fso.GetFolder(folderPath)
+    Application.ScreenUpdating = False
+    For Each file In fld.Files
+        If LCase(fso.GetExtensionName(file.Name)) = "pdf" Then
+            ' Abrir PDF con aplicación por defecto
+            ThisWorkbook.FollowHyperlink file.Path
+            ' Esperar a que la aplicación abra (ajusta segundos si es necesario)
+            WaitSeconds 2
+            ' Seleccionar todo y copiar
+            Application.SendKeys "^a", True
+            WaitSeconds 0.5
+            Application.SendKeys "^c", True
+            WaitSeconds 1
+            
+            ' Volver a Excel
+            AppActivate Application.Caption
+            WaitSeconds 1
+            
+            ws.Activate
+            ws.Cells(r, 1).Select
+            WaitSeconds 0.5
+            
+            ws.Paste
+            
+            r = r + 1
+
+            ' Cerrar ventana del PDF (envía Alt+F4)
+            WaitSeconds 0.2
+            Application.SendKeys "%{F4}", True
+            WaitSeconds 0.5
+        End If
+    Next file
+    Application.ScreenUpdating = True
+    MsgBox "Proceso finalizado.", vbInformation
+End Sub
+
+Sub WaitSeconds(sec As Double)
+    Dim t As Double
+    t = Timer
+    Do While Timer < t + sec
+        DoEvents
+    Loop
+End Sub
+
