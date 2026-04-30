@@ -1,3 +1,4 @@
+hola mundo prueba	
 Sub StartImportPDFs()
     Dim folderPath As String
     Dim fso As Object, fld As Object, file As Object
